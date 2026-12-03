@@ -1,26 +1,19 @@
 class Solution:
     def isValidSudoku(self, board: List[List[str]]) -> bool:
-        n = len(board)
-        rowBitmask = [0]*n
-        colBitmask = [0]*n
-        squareBitmask = [0]*n
-        for rowIndex in range(n):
-            for colIndex in range(n):
-                val = board[rowIndex][colIndex]
-                if val=='.': continue
-                val = int(val)
-                if rowBitmask[rowIndex] & 1<<val:
-                    return False
-                rowBitmask[rowIndex] |= 1<<val
-                if colBitmask[colIndex] &  1<<val:
-                    return False
-                colBitmask[colIndex] |=  1<<val
-                squareIndex = (rowIndex//3)*3+(colIndex//3)
-                if squareBitmask[squareIndex] &  1<<val:
-                    return False
-                squareBitmask[squareIndex] |=  1<<val
+        row_set = defaultdict(set)
+        col_set = defaultdict(set)
+        subbox_set = defaultdict(lambda:defaultdict(set)) #r,c->set
+        n = 9
+        m = 9
+        for r in range(9):
+            for c in range(9):
+                if board[r][c] == ".": continue
+                if (board[r][c] in row_set[r]) or (board[r][c] in col_set[c]) or (board[r][c] in subbox_set[r//3][c//3]): return False
+                row_set[r].add(board[r][c])
+                col_set[c].add(board[r][c])
+                subbox_set[r//3][c//3].add(board[r][c])
+        
+    
+        
         return True
-
-
-
         
