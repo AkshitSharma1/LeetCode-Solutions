@@ -1,20 +1,13 @@
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
-        prefix_sum_count = defaultdict(int)
-        running_sum = 0
-        ans = 0
+        prefix_sum_count = defaultdict(int) 
         prefix_sum_count[0] = 1
-        for num in nums:
-            running_sum += num
-            difference = running_sum-k
-            if difference==0:
-                ans += (prefix_sum_count[0])
-            else:
-                ans += (prefix_sum_count[difference])
-
-            prefix_sum_count[running_sum] +=1
+        ans = 0
+        n = len(nums)
+        curr_sum=0
+        for r in range(n):
+            curr_sum+=nums[r]
+            diff = curr_sum-k
+            ans+=prefix_sum_count[diff]
+            prefix_sum_count[curr_sum]+=1
         return ans
-
-
-
-        
