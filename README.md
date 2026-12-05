@@ -1482,4 +1482,8 @@ A collection of LeetCode questions to ace the coding interview.
 |  |
 | ------- |
 | [0416-partition-equal-subset-sum](https://github.com/AkshitSharma1/LeetCode-Solutions/tree/master/0416-partition-equal-subset-sum) |
+## Timsort
+|  |
+| ------- |
+| [0881-boats-to-save-people](https://github.com/AkshitSharma1/LeetCode-Solutions/tree/master/0881-boats-to-save-people) |
 <!---LeetCode Topics End-->
