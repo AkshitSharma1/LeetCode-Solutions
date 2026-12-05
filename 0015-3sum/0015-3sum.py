@@ -1,26 +1,24 @@
 class Solution:
-    def threeSum(self, nums: List[int]) -> List[List[int]]:
-        i,j = 0,0
+    def threeSum(self, nums: list[int]) -> list[list[int]]:
+        ans = []
         nums.sort()
+        i = 0
+        target=0
         n = len(nums)
-        current_sum = 0
-        answer = []
-        for k  in range(n):
-            if k>0 and nums[k]==nums[k-1]: continue
-            i = k+1
-            j = len(nums)-1
-            while i<j and i<n and j<n:
-                current_sum = nums[i]+nums[j]+nums[k]
-                if current_sum<0:
-                    i+=1
-                elif current_sum>0:
-                    j-=1
+        for i in range(n):
+            if i>0 and nums[i]==nums[i-1]: continue
+            l = i+1
+            r = n-1
+            while l<r:
+                curr_sum = nums[i] + nums[l] + nums[r]
+                if curr_sum>target:
+                    r-=1
+                elif curr_sum<target:
+                    l+=1
                 else:
-                    answer.append([nums[k],nums[i],nums[j]])
-                    i+=1
-                    j-=1
-                    while i>k+1 and i<n and nums[i]==nums[i-1]: i+=1
-                    while j>=0 and j<n-1 and nums[j]==nums[j+1]: j-=1
-        return answer
-
-                
+                    ans.append([nums[i],nums[l],nums[r]])
+                    curr_l_value = nums[l]
+                    curr_r_value = nums[r]
+                    while l<r and nums[l]==curr_l_value: l+=1
+                    while l<r and  nums[r]==curr_r_value: r-=1
+        return ans
