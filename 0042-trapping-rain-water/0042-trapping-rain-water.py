@@ -1,21 +1,18 @@
 class Solution:
     def trap(self, height: list[int]) -> int:
-        pi_height = height[0]
+        left_max = height[0]
         n = len(height)
-        pj_height = height[n-1]
-        pi = 0
-        pj = n-1
+        right_max = height[n-1]
+        l = 0
         ans = 0
-        while pi<pj:
-            pi_height = max(height[pi],pi_height)
-            pj_height = max(height[pj],pj_height)
-            if pi_height<=pj_height:
-                ans += pi_height-height[pi]
-                pi+=1
+        r = n-1
+        while l<=r:
+            left_max = max(left_max,height[l])
+            right_max = max(right_max,height[r])
+            if left_max<right_max:
+                ans += left_max-height[l]
+                l+=1
             else:
-                ans+=pj_height-height[pj]
-                pj-=1
+                ans+=right_max-height[r]
+                r-=1
         return ans
-            
-
-        
