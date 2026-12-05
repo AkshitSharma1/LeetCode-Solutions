@@ -1,13 +1,15 @@
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        l = 0
-        max_length = 0
         n = len(s)
-        char_seen = set()
+        l = 0
+        ans = 0
+        curr_window = set()
         for r in range(n):
-            while s[r] in char_seen:
-                char_seen.remove(s[l])
+            while s[r] in curr_window:
+                curr_window.remove(s[l])
                 l+=1
-            char_seen.add(s[r])
-            max_length = max(max_length,r-l+1)
-        return max_length
+            
+            #we have a valid window now without duplicate characters, of size r-l+1
+            ans = max(ans,r-l+1)
+            curr_window.add(s[r])
+        return ans
