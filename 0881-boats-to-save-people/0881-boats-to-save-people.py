@@ -1,20 +1,19 @@
 class Solution:
-    def numRescueBoats(self, people: List[int], limit: int) -> int:
-        n = len(people)
-        boats_required = 0
-        people.sort()
+    def numRescueBoats(self, nums: list[int], limit: int) -> int:
+        nums.sort()
         l = 0
+        n = len(nums)
         r = n-1
-        while l<r:
-            combined_weight = people[l]+people[r]
-            if combined_weight<=limit:
-                boats_required+=1
-                l+=1
-                r-=1
-            else:
-                boats_required+=1
-                r-=1
-        if l==r: boats_required+=1
-        return boats_required
-       
+        boat_count=0
+        while l<=r:
+            if l==r: 
+                boat_count+=1
+                break
+            boat_count+=1
 
+            if nums[r]>limit: return -1
+            r-=1
+            if nums[l] + nums[r+1]<=limit:
+                l+=1
+        return boat_count
+        
